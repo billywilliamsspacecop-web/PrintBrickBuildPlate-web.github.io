@@ -1,1 +1,0 @@
-Temporary preview of the Build Plate tab for printbrick3d.com. Only this page works here; the other Print-Brick links point at pages that live on printbrick3d.com. Delete this folder once the tab is live.
