@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build Plate: Print-Brick</title>
+<meta name="description" content="Bryce's Build Plate: the minigames and side projects made by Print-Brick's owner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Kode+Mono:wght@400;500;600&family=Oxanium:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pb.css">
+<style>
+/* The Build Plate lives in its own GitHub repo and is framed here whole, so it stays one source.
+   The frame grows to the Build Plate's height, so the page scrolls as one. */
+.bp-frame { display: block; width: 100%; height: 100vh; border: 0; background: var(--ink); }
+.bp-fallback { padding: 48px 0; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main">
+<iframe class="bp-frame" id="bpFrame" title="Bryce's Build Plate: minigames and side projects"
+  src="https://billywilliamsspacecop-web.github.io/PrintBrickBuildPlate-web.github.io/"
+  allow="clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<noscript><div class="wrap bp-fallback"><p><a href="https://billywilliamsspacecop-web.github.io/PrintBrickBuildPlate-web.github.io/">Open Bryce's Build Plate</a></p></div></noscript>
+</main>
+<div id="site-footer"></div>
+<script src="pb.js"></script>
+<script>
+// Talks to the framed Build Plate: it reports its height and asks for in-page jumps;
+// this page tells it which part of it is on screen, so its look-inside panel opens where you are.
+(function () {
+  const frame = document.getElementById("bpFrame");
+  const ORIGIN = "https://billywilliamsspacecop-web.github.io";
+  const headH = () => { const h = document.querySelector(".site-header"); return h ? h.getBoundingClientRect().bottom : 0; };
+  let queued = false;
+  function view() {
+    queued = false;
+    if (!frame.contentWindow) return;
+    const r = frame.getBoundingClientRect(), top = Math.max(headH(), 0);
+    const visTop = Math.max(0, top - r.top), visBottom = Math.min(r.height, innerHeight - r.top);
+    frame.contentWindow.postMessage({ bp: "view", top: Math.round(visTop), h: Math.round(Math.max(0, visBottom - visTop)) }, ORIGIN);
+  }
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(view); } };
+  addEventListener("scroll", queue, { passive: true });
+  addEventListener("resize", queue);
+  frame.addEventListener("load", () => { frame.contentWindow.postMessage({ bp: "hello" }, ORIGIN); queue(); });
+  addEventListener("message", (e) => {
+    if (e.origin !== ORIGIN || e.source !== frame.contentWindow || !e.data || typeof e.data !== "object") return;
+    if (e.data.bp === "height" && e.data.h > 0 && e.data.h < 100000) { frame.style.height = Math.ceil(e.data.h) + "px"; queue(); }
+    if (e.data.bp === "scrollTo" && isFinite(e.data.y)) {
+      const y = frame.getBoundingClientRect().top + scrollY + Number(e.data.y) - headH();
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      scrollTo({ top: Math.max(0, y), behavior: still ? "auto" : "smooth" });
+    }
+  });
+})();
+</script>
+</body>
+</html>
