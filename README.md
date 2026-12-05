@@ -12,4 +12,5 @@ Any change pushed to `main` goes live after a minute or two.
 ## Add a project later
 
 Copy a card block inside the "Minigames" grid (or the "Other projects" pair), then change the links, title, text and spec line.
-Keep Minigames at a multiple of 3 cards (3 now) and Other projects at a multiple of 2 (2 now) so every row stays full.
+Each minigame card holds a `<template class="more">` with the screenshot, longer blurb and facts shown in its Look inside panel. Screenshots live in `shots/` (about 960px wide JPEGs).
+Keep Minigames and Other projects at an even number of cards (4 and 2 now) so every row stays full.
