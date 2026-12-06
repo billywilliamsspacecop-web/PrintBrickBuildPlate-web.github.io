@@ -46,10 +46,10 @@ a{color:inherit}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ink);color:var(--on-ink);border-bottom:2px solid var(--on-ink)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none}
-/* Print-Brick mark (Bryce's logo): four filament layers, widest on top, exact 207x203 geometry */
-.mark{display:block;height:36px;width:auto;aspect-ratio:207/203;flex:none}
+/* Print-Brick mark (Bryce's logo): three filament layers, widest on top, exact 207x152 geometry */
+.mark{display:block;height:30px;width:auto;aspect-ratio:207/152;flex:none}
 .mark rect{transform-box:fill-box;transform-origin:center}
-.mark.g-pb{height:56px}
+.mark.g-pb{height:42px}
 .word{font-family:var(--display);font-weight:800;font-size:19px;line-height:.95;letter-spacing:.04em;text-transform:uppercase}
 .top nav{order:2;display:flex;gap:22px;font-family:var(--display);font-weight:700;font-size:15px}
 .top nav a{text-decoration:none;padding-block:4px}
@@ -258,9 +258,9 @@ footer{background-image:radial-gradient(circle at 1px 1px,rgba(236,235,224,.14) 
 .card:hover .g-drive .ram{transform:translateY(20px)}
 .g-pb rect{transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
 .card:hover .g-pb rect:nth-child(1){transform:scaleX(.8)}
-.card:hover .g-pb rect:nth-child(4){transform:scaleX(1.2)}
+.card:hover .g-pb rect:nth-child(3){transform:scaleX(1.2)}
 .logo:hover .mark rect{animation:shuffle .5s ease-in-out}
-.logo:hover .mark rect:nth-child(2){animation-delay:.06s}.logo:hover .mark rect:nth-child(3){animation-delay:.12s}.logo:hover .mark rect:nth-child(4){animation-delay:.18s}
+.logo:hover .mark rect:nth-child(2){animation-delay:.06s}.logo:hover .mark rect:nth-child(3){animation-delay:.12s}
 @keyframes shuffle{50%{transform:translateX(12%)}}
 
 /* Planned layers slide out like a drawer on hover */
@@ -299,7 +299,7 @@ footer{animation:dots 60s linear infinite}
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Bryce's Build Plate, top of page">
-      <svg class="mark" viewBox="0 0 207 203" aria-hidden="true"><rect width="207" height="50" fill="#8fc796"/><rect x="12" y="51" width="183" height="50" fill="#2c7a2e"/><rect x="24" y="102" width="159" height="50" fill="#0b39b5"/><rect x="37" y="153" width="133" height="50" fill="#101010"/></svg>
+      <svg class="mark" viewBox="0 0 207 152" aria-hidden="true"><rect width="207" height="50" fill="#8fc796"/><rect x="12" y="51" width="183" height="50" fill="#2c7a2e"/><rect x="24" y="102" width="159" height="50" fill="#0b39b5"/></svg>
       <span class="word">Build<br>Plate</span>
     </a>
     <nav aria-label="Sections">
@@ -344,7 +344,7 @@ footer{animation:dots 60s linear infinite}
         <a class="card pass feature pbcard" href="https://printbrick3d.com">
           <div class="pbtext">
           <div class="row1">
-            <svg class="mark g-pb" viewBox="0 0 207 203" aria-hidden="true"><rect width="207" height="50" fill="#8fc796"/><rect x="12" y="51" width="183" height="50" fill="#2c7a2e"/><rect x="24" y="102" width="159" height="50" fill="#0b39b5"/><rect x="37" y="153" width="133" height="50" fill="#101010"/></svg>
+            <svg class="mark g-pb" viewBox="0 0 207 152" aria-hidden="true"><rect width="207" height="50" fill="#8fc796"/><rect x="12" y="51" width="183" height="50" fill="#2c7a2e"/><rect x="24" y="102" width="159" height="50" fill="#0b39b5"/></svg>
             <span class="pill live">Orders open Jan 1</span>
           </div>
           <div>
@@ -587,7 +587,7 @@ footer{animation:dots 60s linear infinite}
 
 <footer>
   <div class="wrap">
-    <a class="logo" href="#top"><svg class="mark" viewBox="0 0 207 203" aria-hidden="true"><rect width="207" height="50" fill="#8fc796"/><rect x="12" y="51" width="183" height="50" fill="#2c7a2e"/><rect x="24" y="102" width="159" height="50" fill="#0b39b5"/><rect x="37" y="153" width="133" height="50" fill="#101010"/></svg><span class="word">Print-Brick<br>Studios</span></a>
+    <a class="logo" href="#top"><svg class="mark" viewBox="0 0 207 152" aria-hidden="true"><rect width="207" height="50" fill="#8fc796"/><rect x="12" y="51" width="183" height="50" fill="#2c7a2e"/><rect x="24" y="102" width="159" height="50" fill="#0b39b5"/></svg><span class="word">Print-Brick<br>Studios</span></a>
     <div class="links">
       <a href="https://printbrick3d.com">printbrick3d.com</a>
       <a href="https://github.com/billywilliamsspacecop-web">GitHub</a>
