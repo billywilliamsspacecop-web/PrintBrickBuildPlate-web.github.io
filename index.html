@@ -252,6 +252,8 @@ footer{background-image:radial-gradient(circle at 1px 1px,rgba(236,235,224,.14) 
 .card:hover .g-fetch .planet{transform:rotate(90deg)}
 .g-orbit .ring{transform-origin:28px 28px;transition:transform 1.4s cubic-bezier(.3,0,.2,1)}
 .card:hover .g-orbit .ring{transform:rotate(360deg)}
+.card:hover .g-stack .b2{transform:translateY(-27px)}
+.card:hover .g-stack .b3{transform:translateY(-64px)}
 .card:hover .g-drive .lane{animation:lane .5s linear infinite}
 @keyframes lane{to{stroke-dashoffset:-22}}
 .card:hover .g-drive .you{transform:translateX(-16px)}
@@ -550,6 +552,27 @@ footer{animation:dots 60s linear infinite}
           <div>
             <dl class="spec"><dt>Data</dt><dd>CelesTrak · Launch Library 2</dd></dl>
             <div class="open" style="margin-top:12px"><span>Track something</span><span class="arrow" aria-hidden="true">→</span></div>
+          </div>
+        </a>
+
+        <a class="card pass" href="https://billywilliamsspacecop-web.github.io/stacklite/">
+          <div class="row1">
+            <svg class="glyph g-stack" viewBox="0 0 56 56" aria-hidden="true">
+              <g transform="translate(-2.2 -4.6) scale(.1172)">
+                <g class="b1"><polygon points="363,323 389,301 389,381 363,403" fill="#311C76"/><polygon points="123,323 363,323 389,301 149,301" fill="#816BCB"/><rect x="123" y="323" width="240" height="80" fill="#4B2BB5"/></g>
+                <g class="b2"><polygon points="383,227 409,205 409,285 383,307" fill="#8D3926"/><polygon points="103,227 383,227 409,205 129,205" fill="#E48976"/><rect x="103" y="227" width="280" height="80" fill="#D9573B"/></g>
+                <g class="b3"><polygon points="403,131 429,109 429,189 403,211" fill="#A08364"/><polygon points="83,131 403,131 429,109 109,109" fill="#F9D9B8"/><rect x="83" y="131" width="320" height="80" fill="#F6C99A"/></g>
+              </g>
+            </svg>
+            <span class="pill live">Live</span>
+          </div>
+          <div>
+            <h3>StackLite</h3>
+            <p>A simple 3D editor that splits a logo into stacked color layers, ordered for the fewest filament swaps on an AMS lite. Has the Print-Brick back-plate designer built in.</p>
+          </div>
+          <div>
+            <dl class="spec"><dt>Stack</dt><dd>JS + Three.js</dd><dt>Output</dt><dd>Bambu 3MF</dd></dl>
+            <div class="open" style="margin-top:12px"><span>Open StackLite</span><span class="arrow" aria-hidden="true">→</span></div>
           </div>
         </a>
 
