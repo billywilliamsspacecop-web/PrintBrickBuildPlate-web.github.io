@@ -628,7 +628,7 @@ footer{animation:dots 60s linear infinite}
   window.BP={embedded:framed,view:null};
   if(!framed)return;
   const root=document.documentElement;
-  root.classList.add('embedded');root.setAttribute('data-theme','light');
+  root.classList.add('embedded');root.setAttribute('data-theme','dark');
   const ok=o=>/^https:\/\/(www\.)?printbrick3d\.com$/.test(o)||/^https:\/\/[a-z0-9-]+\.(a\.)?run\.app$/.test(o)||o==='https://billywilliamsspacecop-web.github.io'||/^http:\/\/localhost(:\d+)?$/.test(o);
   let parentOrigin=null;
   const post=m=>{if(parentOrigin)parent.postMessage(m,parentOrigin)};
